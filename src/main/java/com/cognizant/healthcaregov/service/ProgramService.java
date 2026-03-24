@@ -35,7 +35,7 @@ public class ProgramService {
     private final HospitalService hospitalService;
     private final ResourceService resourceService;
 
-    // PGM-001: Aggregated dashboard with optional date-range filter on appointments
+
     @Transactional(readOnly = true)
     public DashboardResponse getDashboard(LocalDate startDate, LocalDate endDate) {
         log.info("Building program dashboard startDate={} endDate={}", startDate, endDate);
@@ -70,7 +70,7 @@ public class ProgramService {
                 totalCompliance, passedCompliance, failedCompliance);
     }
 
-    // PGM-002: Generate and persist a scoped report
+
     @Transactional
     public ReportResponse generateReport(ReportRequest req) {
         log.info("Generating report scope={} hospitalId={}", req.getScope(), req.getHospitalId());
@@ -92,7 +92,7 @@ public class ProgramService {
                 hospital.getName(), saved.getScope(), saved.getMetrics(), saved.getGeneratedDate());
     }
 
-    // --- helpers ---
+
 
     private boolean inRange(LocalDate date, LocalDate start, LocalDate end) {
         if (date == null) return true;

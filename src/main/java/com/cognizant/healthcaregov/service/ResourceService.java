@@ -24,7 +24,7 @@ public class ResourceService {
     private final ResourceRepository resourceRepository;
     private final HospitalService hospitalService;
 
-    // HADM-004
+
     @Transactional
     public ResourceResponseDTO add(ResourceRequestDTO req) {
         log.info("Adding resource type={} to hospitalId={}", req.getType(), req.getHospitalID());
@@ -37,7 +37,7 @@ public class ResourceService {
         return toResponse(resourceRepository.save(r));
     }
 
-    // HADM-006
+
     @Transactional(readOnly = true)
     public List<ResourceResponseDTO> getAll(Integer hospitalId) {
         List<Resource> list = hospitalId != null
@@ -51,7 +51,7 @@ public class ResourceService {
         return toResponse(findById(id));
     }
 
-    // HADM-005
+
     @Transactional
     public ResourceResponseDTO update(Integer id, ResourceRequestDTO req) {
         log.info("Updating resourceId={}", id);

@@ -22,7 +22,7 @@ public class ProgramController {
 
     private final ProgramService programService;
 
-    /** PGM-001 – Aggregated program dashboard with optional date filter */
+
     @GetMapping("/dashboard")
     public ResponseEntity<DashboardResponse> getDashboard(
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,
@@ -31,7 +31,7 @@ public class ProgramController {
         return ResponseEntity.ok(programService.getDashboard(startDate, endDate));
     }
 
-    /** PGM-002 – Generate a scoped program report */
+
     @PostMapping("/reports")
     public ResponseEntity<ReportResponse> generateReport(
             @Valid @RequestBody ReportRequest req) {

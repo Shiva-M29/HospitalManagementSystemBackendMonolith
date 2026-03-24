@@ -24,39 +24,38 @@ public class HospitalController {
 
     private final HospitalService hospitalService;
 
-    /** HADM-001 – Add hospital */
     @PostMapping
     public ResponseEntity<HospitalResponseDTO> create(@Valid @RequestBody HospitalRequestDTO req) {
         log.info("POST /api/hospitals");
         return new ResponseEntity<>(hospitalService.create(req), HttpStatus.CREATED);
     }
 
-    /** HADM-002 – View all hospitals */
+
     @GetMapping
     public ResponseEntity<List<HospitalResponseDTO>> getAll() {
         return ResponseEntity.ok(hospitalService.getAll());
     }
 
-    /** HADM-002 – View hospital by ID */
+
     @GetMapping("/{id}")
     public ResponseEntity<HospitalResponseDTO> getById(@PathVariable Integer id) {
         return ResponseEntity.ok(hospitalService.getById(id));
     }
 
-    /** HADM-002 – Search hospitals */
+
     @GetMapping("/search")
     public ResponseEntity<List<HospitalResponseDTO>> search(@RequestParam String query) {
         return ResponseEntity.ok(hospitalService.search(query));
     }
 
-    /** HADM-003 – Edit hospital */
+
     @PutMapping("/{id}")
     public ResponseEntity<HospitalResponseDTO> update(
             @PathVariable Integer id, @Valid @RequestBody HospitalRequestDTO req) {
         return ResponseEntity.ok(hospitalService.update(id, req));
     }
 
-    /** HADM-003 – Delete hospital */
+
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Integer id) {
         hospitalService.delete(id);

@@ -17,11 +17,11 @@ public class Resource {
     private Hospital hospital;
 
     @Column(nullable = false)
-    private String type; // Beds | Equipment | Staff
+    private String type;
 
     @Column(nullable = false)
     private Integer quantity;
 
     @Column(nullable = false)
-    private String status; // Available | Unavailable
+    private String status;
 }

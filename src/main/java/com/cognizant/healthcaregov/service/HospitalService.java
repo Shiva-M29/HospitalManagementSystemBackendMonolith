@@ -22,7 +22,7 @@ public class HospitalService {
 
     private final HospitalRepository hospitalRepository;
 
-    // HADM-001
+
     @Transactional
     public HospitalResponseDTO create(HospitalRequestDTO req) {
         log.info("Creating hospital: {}", req.getName());
@@ -34,7 +34,7 @@ public class HospitalService {
         return toResponse(hospitalRepository.save(h));
     }
 
-    // HADM-002
+
     @Transactional(readOnly = true)
     public List<HospitalResponseDTO> getAll() {
         return hospitalRepository.findAll().stream().map(this::toResponse).collect(Collectors.toList());

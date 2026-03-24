@@ -22,5 +22,5 @@ public class Hospital {
     private Integer capacity;
 
     @Column(nullable = false)
-    private String status; // Active | Inactive
+    private String status;
 }
