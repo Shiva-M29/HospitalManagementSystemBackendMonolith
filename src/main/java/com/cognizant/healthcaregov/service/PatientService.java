@@ -61,7 +61,7 @@ public class PatientService {
         patient.setGender(req.getGender());
         patient.setAddress(req.getAddress());
         patient.setContactInfo(req.getContactInfo());
-        patient.setStatus("Active");
+        patient.setStatus("Pending");
         Patient saved = patientRepository.save(patient);
         log.info("Patient registered patientID={} userID={} status=Pending",
                 saved.getPatientID(), savedUser.getUserID());
