@@ -2,9 +2,9 @@ package com.cognizant.healthcaregov.service;
 
 import com.cognizant.healthcaregov.dao.ResourceRepository;
 
-import com.cognizant.healthcaregov.dto.ResourceRequestDTO;
+import com.cognizant.healthcaregov.dto.ResourceRequest;
 
-import com.cognizant.healthcaregov.dto.ResourceResponseDTO;
+import com.cognizant.healthcaregov.dto.ResourceResponse;
 import com.cognizant.healthcaregov.entity.Hospital;
 import com.cognizant.healthcaregov.entity.Resource;
 import com.cognizant.healthcaregov.exception.ResourceNotFoundException;
@@ -26,7 +26,7 @@ public class ResourceService {
 
 
     @Transactional
-    public ResourceResponseDTO add(ResourceRequestDTO req) {
+    public ResourceResponse add(ResourceRequest req) {
         log.info("Adding resource type={} to hospitalId={}", req.getType(), req.getHospitalID());
         Hospital hospital = hospitalService.findById(req.getHospitalID());
         Resource r = new Resource();
@@ -39,7 +39,7 @@ public class ResourceService {
 
 
     @Transactional(readOnly = true)
-    public List<ResourceResponseDTO> getAll(Integer hospitalId) {
+    public List<ResourceResponse> getAll(Integer hospitalId) {
         List<Resource> list = hospitalId != null
                 ? resourceRepository.findByHospitalHospitalID(hospitalId)
                 : resourceRepository.findAll();
@@ -47,13 +47,13 @@ public class ResourceService {
     }
 
     @Transactional(readOnly = true)
-    public ResourceResponseDTO getById(Integer id) {
+    public ResourceResponse getById(Integer id) {
         return toResponse(findById(id));
     }
 
 
     @Transactional
-    public ResourceResponseDTO update(Integer id, ResourceRequestDTO req) {
+    public ResourceResponse update(Integer id, ResourceRequest req) {
         log.info("Updating resourceId={}", id);
         Resource r = findById(id);
         if (req.getHospitalID() != null) {
@@ -84,8 +84,8 @@ public class ResourceService {
                 .orElseThrow(() -> new ResourceNotFoundException("Resource not found with id: " + id));
     }
 
-    private ResourceResponseDTO toResponse(Resource r) {
-        return new ResourceResponseDTO(r.getResourceID(),
+    private ResourceResponse toResponse(Resource r) {
+        return new ResourceResponse(r.getResourceID(),
                 r.getHospital().getHospitalID(), r.getHospital().getName(),
                 r.getType(), r.getQuantity(), r.getStatus());
     }

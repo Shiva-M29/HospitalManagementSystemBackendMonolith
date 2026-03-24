@@ -3,9 +3,9 @@ package com.cognizant.healthcaregov.controller;
 
 
 
-import com.cognizant.healthcaregov.dto.HospitalRequestDTO;
+import com.cognizant.healthcaregov.dto.HospitalRequest;
 
-import com.cognizant.healthcaregov.dto.HospitalResponseDTO;
+import com.cognizant.healthcaregov.dto.HospitalResponse;
 import com.cognizant.healthcaregov.service.HospitalService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -25,33 +25,33 @@ public class HospitalController {
     private final HospitalService hospitalService;
 
     @PostMapping
-    public ResponseEntity<HospitalResponseDTO> create(@Valid @RequestBody HospitalRequestDTO req) {
+    public ResponseEntity<HospitalResponse> create(@Valid @RequestBody HospitalRequest req) {
         log.info("POST /api/hospitals");
         return new ResponseEntity<>(hospitalService.create(req), HttpStatus.CREATED);
     }
 
 
     @GetMapping
-    public ResponseEntity<List<HospitalResponseDTO>> getAll() {
+    public ResponseEntity<List<HospitalResponse>> getAll() {
         return ResponseEntity.ok(hospitalService.getAll());
     }
 
 
     @GetMapping("/{id}")
-    public ResponseEntity<HospitalResponseDTO> getById(@PathVariable Integer id) {
+    public ResponseEntity<HospitalResponse> getById(@PathVariable Integer id) {
         return ResponseEntity.ok(hospitalService.getById(id));
     }
 
 
     @GetMapping("/search")
-    public ResponseEntity<List<HospitalResponseDTO>> search(@RequestParam String query) {
+    public ResponseEntity<List<HospitalResponse>> search(@RequestParam String query) {
         return ResponseEntity.ok(hospitalService.search(query));
     }
 
 
     @PutMapping("/{id}")
-    public ResponseEntity<HospitalResponseDTO> update(
-            @PathVariable Integer id, @Valid @RequestBody HospitalRequestDTO req) {
+    public ResponseEntity<HospitalResponse> update(
+            @PathVariable Integer id, @Valid @RequestBody HospitalRequest req) {
         return ResponseEntity.ok(hospitalService.update(id, req));
     }
 

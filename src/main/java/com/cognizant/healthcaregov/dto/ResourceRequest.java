@@ -4,7 +4,7 @@ import jakarta.validation.constraints.*;
 import lombok.Data;
 
 @Data
-public class ResourceRequestDTO {
+public class ResourceRequest {
 
     @NotNull(message = "Hospital ID is required")
     private Integer hospitalID;

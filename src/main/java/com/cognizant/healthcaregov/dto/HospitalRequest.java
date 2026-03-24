@@ -4,7 +4,7 @@ import jakarta.validation.constraints.*;
 import lombok.Data;
 
 @Data
-public class HospitalRequestDTO {
+public class HospitalRequest {
 
     @NotBlank(message = "Hospital name is required")
     private String name;
