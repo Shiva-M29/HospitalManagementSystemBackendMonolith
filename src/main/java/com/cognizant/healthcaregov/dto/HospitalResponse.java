@@ -7,11 +7,10 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class ResourceResponseDTO {
-    private Integer resourceID;
+public class HospitalResponse {
     private Integer hospitalID;
-    private String hospitalName;
-    private String type;
-    private Integer quantity;
+    private String name;
+    private String location;
+    private Integer capacity;
     private String status;
 }

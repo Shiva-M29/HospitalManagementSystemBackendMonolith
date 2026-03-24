@@ -2,9 +2,9 @@ package com.cognizant.healthcaregov.service;
 
 import com.cognizant.healthcaregov.dao.HospitalRepository;
 
-import com.cognizant.healthcaregov.dto.HospitalRequestDTO;
+import com.cognizant.healthcaregov.dto.HospitalRequest;
 
-import com.cognizant.healthcaregov.dto.HospitalResponseDTO;
+import com.cognizant.healthcaregov.dto.HospitalResponse;
 import com.cognizant.healthcaregov.entity.Hospital;
 import com.cognizant.healthcaregov.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
@@ -24,7 +24,7 @@ public class HospitalService {
 
 
     @Transactional
-    public HospitalResponseDTO create(HospitalRequestDTO req) {
+    public HospitalResponse create(HospitalRequest req) {
         log.info("Creating hospital: {}", req.getName());
         Hospital h = new Hospital();
         h.setName(req.getName());
@@ -36,24 +36,24 @@ public class HospitalService {
 
 
     @Transactional(readOnly = true)
-    public List<HospitalResponseDTO> getAll() {
+    public List<HospitalResponse> getAll() {
         return hospitalRepository.findAll().stream().map(this::toResponse).collect(Collectors.toList());
     }
 
     @Transactional(readOnly = true)
-    public HospitalResponseDTO getById(Integer id) {
+    public HospitalResponse getById(Integer id) {
 
         return toResponse(findById(id));
     }
 
     @Transactional(readOnly = true)
-    public List<HospitalResponseDTO> search(String query) {
+    public List<HospitalResponse> search(String query) {
         return hospitalRepository.search(query).stream().map(this::toResponse).collect(Collectors.toList());
     }
 
     // HADM-003
     @Transactional
-    public HospitalResponseDTO update(Integer id, HospitalRequestDTO req) {
+    public HospitalResponse update(Integer id, HospitalRequest req) {
         log.info("Updating hospitalId={}", id);
         Hospital h = findById(id);
         h.setName(req.getName());
@@ -77,8 +77,8 @@ public class HospitalService {
                 .orElseThrow(() -> new ResourceNotFoundException("Hospital not found with id: " + id));
     }
 
-    private HospitalResponseDTO toResponse(Hospital h) {
-        return new HospitalResponseDTO(h.getHospitalID(), h.getName(), h.getLocation(),
+    private HospitalResponse toResponse(Hospital h) {
+        return new HospitalResponse(h.getHospitalID(), h.getName(), h.getLocation(),
                 h.getCapacity(), h.getStatus());
     }
 }

@@ -1,9 +1,7 @@
 package com.cognizant.healthcaregov.controller;
 
 import com.cognizant.healthcaregov.dto.ResourceRequest;
-import com.cognizant.healthcaregov.dto.ResourceRequestDTO;
 import com.cognizant.healthcaregov.dto.ResourceResponse;
-import com.cognizant.healthcaregov.dto.ResourceResponseDTO;
 import com.cognizant.healthcaregov.service.ResourceService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -24,28 +22,28 @@ public class ResourceController {
 
 
     @PostMapping
-    public ResponseEntity<ResourceResponseDTO> add(@Valid @RequestBody ResourceRequestDTO req) {
+    public ResponseEntity<ResourceResponse> add(@Valid @RequestBody ResourceRequest req) {
         log.info("POST /api/resources");
         return new ResponseEntity<>(resourceService.add(req), HttpStatus.CREATED);
     }
 
 
     @GetMapping
-    public ResponseEntity<List<ResourceResponseDTO>> getAll(
+    public ResponseEntity<List<ResourceResponse>> getAll(
             @RequestParam(required = false) Integer hospitalId) {
         return ResponseEntity.ok(resourceService.getAll(hospitalId));
     }
 
 
     @GetMapping("/{id}")
-    public ResponseEntity<ResourceResponseDTO> getById(@PathVariable Integer id) {
+    public ResponseEntity<ResourceResponse> getById(@PathVariable Integer id) {
         return ResponseEntity.ok(resourceService.getById(id));
     }
 
 
     @PutMapping("/{id}")
-    public ResponseEntity<ResourceResponseDTO> update(
-            @PathVariable Integer id, @Valid @RequestBody ResourceRequestDTO req) {
+    public ResponseEntity<ResourceResponse> update(
+            @PathVariable Integer id, @Valid @RequestBody ResourceRequest req) {
         return ResponseEntity.ok(resourceService.update(id, req));
     }
 
