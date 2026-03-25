@@ -47,21 +47,28 @@ public class UserService {
                 : userRepository.findAll();
         return users.stream().map(this::toResponse).collect(Collectors.toList());
     }
-
     @Transactional
     public UserResponse updateStatus(Integer userId, UserStatusRequest req, Integer adminId) {
         log.info("Admin {} updating status of userId={} to {}", adminId, userId, req.getStatus());
+
         if (!VALID_STATUSES.contains(req.getStatus())) {
             throw new BadRequestException("Invalid status. Allowed: Active, Inactive, Rejected");
         }
+
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new ResourceNotFoundException(
-                        "User not found with id: " + userId));
-        if(user.getRole().equals("PATIENT")) {
-            user.setStatus(req.getStatus());
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + userId));
+
+        user.setStatus(req.getStatus());
+        User savedUser = userRepository.save(user);
+        if ("Patient".equalsIgnoreCase(user.getRole())) {
+            patientRepository.findByUserUserID(userId).ifPresent(patient -> {
+                patient.setStatus(req.getStatus());
+                patientRepository.save(patient);
+                log.info("Synced status for Patient ID: {}", patient.getPatientID());
+            });
         }
-        User saved = userRepository.save(user);
-        return toResponse(saved);
+
+        return toResponse(savedUser);
     }
     private UserResponse toResponse(User u) {
         return new UserResponse(u.getUserID(), u.getName(), u.getRole(),
