@@ -20,7 +20,6 @@ public class LogService {
     {
         AuditLog log=new AuditLog();
         log.setAction(action);
-        System.out.println("pateitn regish i");
         User user=userRepository.findByEmail(username).orElseThrow(()-> new RuntimeException("Email not found"));
         log.setUser(user);
         log.setResource(resource);

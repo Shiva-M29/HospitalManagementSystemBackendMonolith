@@ -48,7 +48,7 @@ public class PatientService {
         }
         User user = new User();
         user.setName(req.getName());
-        user.setRole("Patient");
+        user.setRole("PATIENT");
         user.setEmail(req.getEmail());
         user.setPhone(req.getContactInfo());
         user.setPassword(passwordEncoder.encode(req.getPassword()));

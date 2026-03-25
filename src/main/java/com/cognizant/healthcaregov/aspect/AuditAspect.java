@@ -1,6 +1,7 @@
 package com.cognizant.healthcaregov.aspect;
 
 
+import com.cognizant.healthcaregov.dto.LoginRequest;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
@@ -43,7 +44,7 @@ public class AuditAspect {
     @Pointcut("execution(* com.cognizant.healthcaregov.service.TreatmentService.*(..))")
     public void treatmentServiceMethods(){}
 
-    @Pointcut("execution(* com.cognizant.healthcaregov.service.TreatmentService.*(..))")
+    @Pointcut("execution(* com.cognizant.healthcaregov.service.UserService.*(..))")
     public void userServiceMethods(){}
 
     @Pointcut("execution(* com.cognizant.healthcaregov.service.AuditService.*(..))")
@@ -52,13 +53,21 @@ public class AuditAspect {
     @Pointcut("execution(* com.cognizant.healthcaregov.service.AnalyticsService.*(..))")
     public void analyticsServiceMethods(){}
 
-    @Around("hospitalServiceMethods() || appointmentServiceMethods() || resourceServiceMethods() || complianceServiceMethods() || patientServiceMethods() || notificationServiceMethods() || programServiceMethods() || treatmentServiceMethods() || userServiceMethods() || auditServiceMethods() || analyticsServiceMethods(){}")
+    @Pointcut("execution(* com.cognizant.healthcaregov.service.AuthService.*(..))")
+    public void authServiceMethods(){}
+
+    @Around("hospitalServiceMethods() || appointmentServiceMethods() || resourceServiceMethods() || complianceServiceMethods() || patientServiceMethods() || notificationServiceMethods() || programServiceMethods() || treatmentServiceMethods() || userServiceMethods() || auditServiceMethods() || analyticsServiceMethods() || authServiceMethods()")
     public Object logAudit(ProceedingJoinPoint jp) throws Throwable
     {
         String methodName=jp.getSignature().getName();
         String resource=jp.getTarget().getClass().getSimpleName().replace("Service","").replace("$$SpringCGLIB$$0","");
         String username= SecurityContextHolder.getContext().getAuthentication().getName();
         String action=deriveAction(methodName);
+        if(action.equals("LOGIN")) {
+            Object [] params=jp.getArgs();
+            LoginRequest loginRequest = (LoginRequest) params[0];
+            username=loginRequest.getEmail();
+        }
         Object result=null;
         try{
             result=jp.proceed();
